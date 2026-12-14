@@ -94,3 +94,266 @@ function renderProducts(onlyInStock) {
 function initProductsPage() {
   renderProducts(false);
 }
+
+
+function viewProduct(productId) {
+  var selected = getProductById(productId);
+  if (selected && hasStorage("sessionStorage")) {
+    sessionStorage.setItem("selectedProduct", JSON.stringify({
+      id: selected[0],
+      title: selected[1],
+      category: selected[2],
+      color: selected[3],
+      price: selected[4],
+      inStock: selected[5],
+      src: selected[6],
+      description: selected[7]
+    }));
+  }
+  window.location.href = "item.html";
+}
+
+function initItemPage() {
+  var titleEl = document.getElementById("itemTitle");
+  if (!titleEl) {
+    return;
+  }
+
+  if (!hasStorage("sessionStorage")) {
+    titleEl.innerHTML = "Session storage not supported";
+    return;
+  }
+
+  var raw = sessionStorage.getItem("selectedProduct");
+  if (!raw) {
+    titleEl.innerHTML = "No item selected";
+    var descEl = document.getElementById("itemDescription");
+    var addBtn = document.getElementById("addToCartBtn");
+    if (descEl) {
+      descEl.innerHTML = "Please select an item from the Products page.";
+    }
+    if (addBtn) {
+      addBtn.style.display = "none";
+    }
+    return;
+  }
+
+  var item = JSON.parse(raw);
+  titleEl.innerHTML = item.title;
+
+  var imgEl = document.getElementById("itemImage");
+  if (imgEl) {
+    imgEl.src = item.src;
+    imgEl.alt = item.title;
+  }
+
+  var colorEl = document.getElementById("itemColor");
+  var priceEl = document.getElementById("itemPrice");
+  var stockEl = document.getElementById("itemStock");
+  var descField = document.getElementById("itemDescription");
+  var btnEl = document.getElementById("addToCartBtn");
+  var feedbackEl = document.getElementById("cartFeedback");
+
+  if (colorEl) {
+    colorEl.innerHTML = item.color;
+  }
+  if (priceEl) {
+    priceEl.innerHTML = Number(item.price).toFixed(2);
+  }
+  if (stockEl) {
+    stockEl.innerHTML = item.inStock ? "In Stock" : "Out of Stock";
+  }
+  if (descField) {
+    descField.innerHTML = item.description;
+  }
+
+  if (!item.inStock) {
+    if (btnEl) {
+      btnEl.disabled = true;
+    }
+    if (feedbackEl) {
+      feedbackEl.innerHTML = "This item is currently out of stock.";
+    }
+  }
+}
+
+function storeInCart(productRow) {
+  if (!productRow || !productRow[5] || !hasStorage("localStorage")) {
+    return false;
+  }
+
+  var cartRaw = localStorage.getItem("suCart");
+  var cart = cartRaw ? JSON.parse(cartRaw) : [];
+  var found = false;
+
+  for (var i = 0; i < cart.length; i++) {
+    if (cart[i].id === productRow[0]) {
+      cart[i].qty = cart[i].qty + 1;
+      found = true;
+      break;
+    }
+  }
+
+  if (!found) {
+    cart.push({
+      id: productRow[0],
+      title: productRow[1],
+      color: productRow[3],
+      price: Number(productRow[4]),
+      qty: 1
+    });
+  }
+
+  localStorage.setItem("suCart", JSON.stringify(cart));
+  return true;
+}
+
+function addProductToCart(productId) {
+  var selected = getProductById(productId);
+  if (storeInCart(selected)) {
+    window.location.href = "cart.html";
+  }
+}
+
+function addSelectedItemToCart() {
+  if (!hasStorage("sessionStorage")) {
+    return;
+  }
+  var raw = sessionStorage.getItem("selectedProduct");
+  if (!raw) {
+    return;
+  }
+  var item = JSON.parse(raw);
+  var productRow = getProductById(item.id);
+  if (storeInCart(productRow)) {
+    var feedbackEl = document.getElementById("cartFeedback");
+    if (feedbackEl) {
+      feedbackEl.innerHTML = item.title + " added to cart!";
+    }
+  }
+}
+
+function initCartPage() {
+  renderCart();
+}
+
+function renderCart() {
+  var container = document.getElementById("cartItemsContainer");
+  if (!container) {
+    return;
+  }
+
+  var cart = [];
+  if (hasStorage("localStorage")) {
+    var raw = localStorage.getItem("suCart");
+    if (raw) {
+      cart = JSON.parse(raw);
+    }
+  }
+
+  var htmlOutput = "";
+  var subtotal = 0;
+
+  if (cart.length === 0) {
+    htmlOutput = "<p>Your cart is currently empty.</p>";
+  } else {
+    for (var i = 0; i < cart.length; i++) {
+      var entry = cart[i];
+      var qty = parseInt(entry.qty, 10);
+      if (isNaN(qty) || qty < 1) {
+        qty = 1;
+      }
+      var lineTotal = Number(entry.price) * qty;
+      subtotal += lineTotal;
+
+      htmlOutput +=
+        "<div class='cart-row'>" +
+          "<h3>" + entry.title + "</h3>" +
+          "<p>Colour: " + entry.color + " | Unit Price: £" + Number(entry.price).toFixed(2) + "</p>" +
+          "<label for='qty-" + i + "'>Quantity: </label>" +
+          "<input type='number' id='qty-" + i + "' min='1' value='" + qty + "' onchange='updateQuantity(" + i + ", this.value)'>" +
+          " <button type='button' onclick='removeCartItem(" + i + ")'>Remove</button>" +
+          "<p>Line Total: £" + lineTotal.toFixed(2) + "</p>" +
+        "</div>";
+    }
+  }
+
+  container.innerHTML = htmlOutput;
+
+  var discountAmount = subtotal * discountRate;
+  var total = subtotal - discountAmount;
+
+  var subtotalEl = document.getElementById("cartSubtotal");
+  var discountEl = document.getElementById("cartDiscount");
+  var totalEl = document.getElementById("cartTotal");
+
+  if (subtotalEl) {
+    subtotalEl.innerHTML = subtotal.toFixed(2);
+  }
+  if (discountEl) {
+    discountEl.innerHTML = discountAmount.toFixed(2);
+  }
+  if (totalEl) {
+    totalEl.innerHTML = total.toFixed(2);
+  }
+}
+
+function updateQuantity(index, newQty) {
+  if (!hasStorage("localStorage")) {
+    return;
+  }
+  var qty = parseInt(newQty, 10);
+  if (isNaN(qty) || qty < 1) {
+    qty = 1;
+  }
+  var cart = JSON.parse(localStorage.getItem("suCart") || "[]");
+  if (cart[index]) {
+    cart[index].qty = qty;
+    localStorage.setItem("suCart", JSON.stringify(cart));
+    renderCart();
+  }
+}
+
+function removeCartItem(index) {
+  if (!hasStorage("localStorage")) {
+    return;
+  }
+  var cart = JSON.parse(localStorage.getItem("suCart") || "[]");
+  cart.splice(index, 1);
+  localStorage.setItem("suCart", JSON.stringify(cart));
+  renderCart();
+}
+
+function clearCart() {
+  if (hasStorage("localStorage")) {
+    localStorage.removeItem("suCart");
+  }
+  discountRate = 0;
+  var msgEl = document.getElementById("discountMessage");
+  if (msgEl) {
+    msgEl.innerHTML = "Cart emptied.";
+  }
+  renderCart();
+}
+
+function applyDiscountCode() {
+  var inputEl = document.getElementById("discountCodeInput");
+  var msgEl = document.getElementById("discountMessage");
+  if (!inputEl) {
+    return;
+  }
+
+  var code = inputEl.value.trim().toUpperCase();
+  if (code === "UNION10") {
+    discountRate = 0.10;
+    if (msgEl) {
+      msgEl.innerHTML = "Code UNION10 applied (10% off).";
+    }
+  } else {
+    discountRate = 0;
+    if (msgEl) {
+      msgEl.innerHTML = "Invalid discount code.";
+    }
+  }
+  renderCart();
+}
