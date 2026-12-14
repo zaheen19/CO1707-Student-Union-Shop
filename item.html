@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected jumper details">
+  <title>SU Shop - Item Details</title>
+  <link rel="stylesheet" href="style.css" type="text/css">
+</head>
+<body onload="initItemPage()">
+  <header id="site-header">
+    <div class="logo-box">
+      <img src="resources_2026/images/logo.png" alt="University of Lancashire logo" class="site-logo">
+      <span class="brand-title">SU Discount Shop</span>
+    </div>
+    <button type="button" id="menu-toggle" onclick="toggleMenu()">Menu</button>
+    <!-- item.html is intentionally omitted from navigation menus per brief -->
+    <nav id="main-nav">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="index.html">Home</a></li>
+        <li class="nav-item"><a href="products.html">Products</a></li>
+        <li class="nav-item"><a href="cart.html">Cart</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+  
+    <article id="item-detail" class="item-card">
+      <h1 id="itemTitle">Loading item...</h1>
+      <img id="itemImage" src="resources_2026/images/jumpers/jumper1.jpg" alt="Selected jumper" class="item-img">
+      <p><strong>Colour:</strong> <span id="itemColor"></span></p>
+      <p><strong>Price:</strong> £<span id="itemPrice">0.00</span></p>
+      <p><strong>Availability:</strong> <span id="itemStock"></span></p>
+      <p id="itemDescription"></p>
+      <button type="button" id="addToCartBtn" onclick="addSelectedItemToCart()">Add to Cart</button>
+      <p id="cartFeedback"></p>
+      <p><a href="products.html">Back to Products</a> | <a href="cart.html">Go to Cart</a></p>
+    </article>
+  </main>
+
+  <footer id="site-footer">
+    <p>University of Lancashire Student Union Shop (CO1707)</p>
+    <nav>
+      <ul class="footer-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="shop.js"></script>
+</body>
+</html>
