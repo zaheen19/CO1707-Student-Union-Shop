@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your Student Union Shop shopping cart">
+  <title>Student Union Shop - Shopping Cart</title>
+  <link rel="stylesheet" href="style.css" type="text/css">
+</head>
+<body onload="initCartPage()">
+  <!-- Semantic header with University branding and primary navigation -->
+  <header id="site-header">
+    <div class="logo-box">
+      <img src="resources_2026/images/logo.png" alt="University of Lancashire logo" class="site-logo">
+      <span class="brand-title">Student Union Shop</span>
+    </div>
+    <button type="button" id="menu-toggle" onclick="toggleMenu()">Menu</button>
+    <nav id="main-nav">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="index.html">Home</a></li>
+        <li class="nav-item"><a href="products.html">Products</a></li>
+        <li class="nav-item"><a href="cart.html">Cart</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="cart-banner">
+      <span class="clearance-tag">Shopping Basket</span>
+      <h1>Your Shopping Cart</h1>
+      <p>Review your selected discounted merchandise, adjust quantities, or apply a Student Union discount code.</p>
+    </section>
+
+    <div class="cart-layout">
+      <section class="cart-items-panel">
+        <h2>Selected Items</h2>
+        <div id="cartItemsContainer"></div>
+      </section>
+
+      <aside class="cart-summary-panel">
+        <h2>Order Summary</h2>
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <strong>£<span id="cartSubtotal">0.00</span></strong>
+        </div>
+        <div class="summary-line">
+          <span>Discount</span>
+          <strong>-£<span id="cartDiscount">0.00</span></strong>
+        </div>
+        <div class="summary-line summary-total">
+          <span>Total</span>
+          <strong>£<span id="cartTotal">0.00</span></strong>
+        </div>
+
+        <div class="discount-box">
+          <label for="discountCodeInput">Discount Code (try <strong>UNION10</strong> for 10% off)</label>
+          <div class="promo-row">
+            <input type="text" id="discountCodeInput" placeholder="Enter code">
+            <button type="button" class="btn-apply" onclick="applyDiscountCode()">Apply Code</button>
+          </div>
+          <p id="discountMessage"></p>
+        </div>
+
+        <div class="cart-actions">
+          <button type="button" class="btn-clear" onclick="clearCart()">Empty Basket</button>
+          <a href="products.html" class="cta-primary">Continue Shopping</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="site-footer">
+    <p>University of Lancashire Student Union Shop (CO1707)</p>
+    <nav>
+      <ul class="footer-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="https://webfoundation.org/" target="_blank">Web Foundation</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="shop.js"></script>
+</body>
+</html>
