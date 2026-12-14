@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="University of Lancashire Student Union Shop discounted merchandise">
+  <title>Student Union Shop - Home</title>
+  <link rel="stylesheet" href="style.css" type="text/css">
+</head>
+<body onload="initStorageCheck()">
+  <!-- Semantic header with University branding and primary navigation -->
+  <header id="site-header">
+    <div class="logo-box">
+      <img src="resources_2026/images/logo.png" alt="University of Lancashire logo" class="site-logo">
+      <span class="brand-title">Student Union Shop</span>
+    </div>
+    <button type="button" id="menu-toggle" onclick="toggleMenu()">Menu</button>
+    <nav id="main-nav">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="index.html">Home</a></li>
+        <li class="nav-item"><a href="products.html">Products</a></li>
+        <li class="nav-item"><a href="cart.html">Cart</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-banner">
+      <span class="clearance-tag">Clearance Offer</span>
+      <h1>Student Union Discount Shop</h1>
+      <p>Grab discounted former-brand University of Lancashire jumpers before stock runs out.</p>
+      <div class="hero-actions">
+        <a href="products.html" class="cta-primary">Browse All Merchandise</a>
+        <a href="cart.html" class="cta-secondary">View Shopping Cart</a>
+      </div>
+    </section>
+
+    <div class="home-grid">
+      <section class="info-panel">
+        <h2>Why Shop Former-Brand Stock?</h2>
+        <p>Following the University of Lancashire rebrand, remaining previous-edition student union merchandise is available at reduced prices.</p>
+        <ul class="feature-list">
+          <li>Discounted jumpers</li>
+          <li>Clear in-stock and out-of-stock status on Products</li>
+          <li>Save items to your cart and apply discount codes</li>
+        </ul>
+        <div class="highlight-callout">
+          <strong>Student Promo Code:</strong> Use code <strong>UNION10</strong> in your shopping cart for 10% off your order total.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer">
+    <p>University of Lancashire Student Union Shop (CO1707)</p>
+    <nav>
+      <ul class="footer-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="https://webfoundation.org/" target="_blank">Web Foundation</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="shop.js"></script>
+</body>
+</html>
