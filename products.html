@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discounted merchandise available in the Student Union Shop">
+  <title>Student Union Shop - Products</title>
+  <link rel="stylesheet" href="style.css" type="text/css">
+</head>
+<body onload="initProductsPage()">
+  <header id="site-header">
+    <div class="logo-box">
+      <img src="resources_2026/images/logo.png" alt="University of Lancashire logo" class="site-logo">
+      <span class="brand-title">Student Union Shop</span>
+    </div>
+    <button type="button" id="menu-toggle" onclick="toggleMenu()">Menu</button>
+    <nav id="main-nav">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="index.html">Home</a></li>
+        <li class="nav-item"><a href="products.html">Products</a></li>
+        <li class="nav-item"><a href="cart.html">Cart</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="products-banner">
+      <span class="clearance-tag">Clearance Catalogue</span>
+      <h1>Discounted Merchandise</h1>
+      <p>Browse discounted former-brand jumpers. Click Add to Cart to add an item to your basket.</p>
+      <div class="filter-controls">
+        <button type="button" class="btn-filter" onclick="renderProducts(false)">Show All</button>
+        <button type="button" class="btn-filter" onclick="renderProducts(true)">In Stock Only</button>
+        <a href="cart.html" class="cta-secondary">Go to Cart</a>
+      </div>
+    </section>
+    <section class="catalogue-section">
+      <div id="productList" class="product-container"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <p>University of Lancashire Student Union Shop (CO1707)</p>
+    <nav>
+      <ul class="footer-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="https://webfoundation.org/" target="_blank">Web Foundation</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="shop.js"></script>
+</body>
+</html>
